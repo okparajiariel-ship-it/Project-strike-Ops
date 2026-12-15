@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07111c">
+  <title>PROJECT STRIKE // Three.js</title>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="boot" class="boot">
+    <div class="boot-mark">PROJECT STRIKE</div>
+    <div class="boot-sub">THREE-DIMENSIONAL TRAINING SIMULATION</div>
+    <div id="boot-status">INITIALIZING THREE.JS…</div>
+    <button id="start-button">ENTER TRAINING</button>
+  </div>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="eyebrow">TRAINING SECTOR 01</div>
+        <div id="objective">TAG THE TRAINING DRONES</div>
+      </div>
+      <div class="hud-right">
+        <div id="score">SCORE 0000</div>
+        <div id="target-count">TAGS 00 / 05</div>
+      </div>
+    </div>
+    <div id="reticle" class="reticle"><i></i><b></b></div>
+    <div id="toast" class="toast"></div>
+    <div class="hud-bottom">
+      <div class="move-zone" id="move-zone">
+        <div class="stick-ring"><div id="stick" class="stick"></div></div>
+        <span>MOVE</span>
+      </div>
+      <div class="actions">
+        <button id="view-button">TPS</button>
+        <button id="jump-button">JUMP</button>
+        <button id="tag-button" class="primary">TAG</button>
+      </div>
+    </div>
+    <button id="pause-button" class="pause-button">Ⅱ</button>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <div class="boot-mark">SIMULATION PAUSED</div>
+      <button id="resume-button">RESUME</button>
+      <button id="restart-button" class="secondary">RESTART DRILL</button>
+    </div>
+  </div>
+
+  <div id="error-screen" class="error-screen hidden">
+    <strong>STARTUP FAILURE</strong>
+    <pre id="error-message"></pre>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
