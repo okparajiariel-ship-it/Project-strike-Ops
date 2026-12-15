@@ -1,23 +1,19 @@
-# Project Strike — Three.js rebuild (0.2.0)
+# Project Strike 0.3.0
 
-Combat Training update built on the 0.1.0 Three.js foundation.
-
-## Features
-- Three.js arena, procedural player and five moving training drones.
-- FPS/TPS camera toggle, keyboard movement, mobile joystick and right-side swipe look.
-- Jump, target tagging, score, pause and restart.
-- Training drones use fictional, non-realistic energy orbs with a visible 1.05-second warning phase and staggered cooldowns.
-- Integrity and shield meters; shield absorbs incoming simulation damage and regenerates after a short delay.
-- Hit flash, status feedback and simulation-failure/restart screen.
-- Fixed-timestep simulation and startup error display.
-
-## Run and build
-Requires Node.js 20.19+ or 22.12+.
-
-```bash
-npm install
-npm run dev
-npm run build
-```
-
-Vite writes the deployable site to `dist/`. For Cloudflare Pages use build command `npm run build` and output directory `dist`.
+## New in this build
+- 10 training drones with staggered patrols, warning rings and fictional energy projectiles.
+- Sprint toggle button; pushing the movement joystick fully outward also sprints.
+- Unlimited slide activation while sprinting, with momentum, friction, crouched player scale and lowered camera.
+- Jump cancels an active slide.
+- Modern two-storey house inspired by the supplied video, with an accessible front entrance and furnished interior.
+- Trees with subtle foliage motion, shrubs, paved approach and a damaged car in the arena corner.
+- Preserved FPS/TPS toggle, jump, tag, score, pause, shield, integrity, regeneration and failure/restart.
+## Controls
+- Mobile: left joystick to move; push fully outward to sprint; SPRINT toggles sprint; SLIDE initiates a slide; JUMP; TAG; TPS/FPS toggle.
+- Keyboard: WASD/arrows move, Shift sprint, C slide, E jump, Space tag, V camera, Escape pause.
+## Build
+Node.js 20.19+ or 22.12+:
+`npm install`
+`npm run dev`
+`npm run build`
+Vite output: `dist/`.
