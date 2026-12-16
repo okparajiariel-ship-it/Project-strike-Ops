@@ -4,11 +4,11 @@ export function createVanguardModel(THREE) {
   const root = new THREE.Group();
   root.name = "Operator_Vanguard";
 
-  const fabric = new THREE.MeshStandardMaterial({ color: 0x171b1e, roughness: 0.94, metalness: 0.04 });
-  const darkFabric = new THREE.MeshStandardMaterial({ color: 0x0d1114, roughness: 0.98 });
+  const fabric = new THREE.MeshStandardMaterial({ color: 0x20262a, roughness: 0.94, metalness: 0.04 });
+  const darkFabric = new THREE.MeshStandardMaterial({ color: 0x12181c, roughness: 0.98 });
   const camo = new THREE.MeshStandardMaterial({ color: 0x242a2e, roughness: 0.96 });
-  const armor = new THREE.MeshStandardMaterial({ color: 0x252c31, roughness: 0.58, metalness: 0.42 });
-  const armorEdge = new THREE.MeshStandardMaterial({ color: 0x3b444a, roughness: 0.48, metalness: 0.52 });
+  const armor = new THREE.MeshStandardMaterial({ color: 0x303a40, roughness: 0.58, metalness: 0.42 });
+  const armorEdge = new THREE.MeshStandardMaterial({ color: 0x56636b, roughness: 0.48, metalness: 0.52 });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x090c0e, roughness: 1.0 });
   const visor = new THREE.MeshStandardMaterial({ color: 0xff8a18, emissive: 0xff5400, emissiveIntensity: 1.35, metalness: 0.28, roughness: 0.22 });
   const orange = new THREE.MeshStandardMaterial({ color: 0xff7b16, emissive: 0xb83b00, emissiveIntensity: 0.65, metalness: 0.25, roughness: 0.42 });
@@ -43,7 +43,7 @@ export function createVanguardModel(THREE) {
   };
 
   // Torso and neck seal.
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.29, 0.53, 5, 12), fabric);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.335, 0.55, 6, 14), fabric);
   torso.position.set(0, 1.16, 0); root.add(torso);
   const neckSeal = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.17, 0.19, 12), rubber);
   neckSeal.position.set(0, 1.67, 0); root.add(neckSeal);
