@@ -120,7 +120,39 @@ try{
  }
  function jump(){if(state.started&&!state.paused&&!state.failed&&state.grounded){state.sliding=false;player.scale.y=1;state.jumpVelocity=6.2;state.grounded=false;}}
  function slide(){if(!state.started||state.paused||state.failed||state.sliding||!state.grounded)return;const k=state.keys;const sprinting=state.sprintToggle||k.has("ShiftLeft")||k.has("ShiftRight")||Math.hypot(state.moveX,state.moveY)>.94;if(!sprinting){toast("SPRINT TO SLIDE");return;}const fx=Math.sin(state.yaw),fz=-Math.cos(state.yaw),rx=Math.cos(state.yaw),rz=Math.sin(state.yaw);let x=state.moveX,y=state.moveY;if(Math.hypot(x,y)<.1){x=0;y=1;}let dx=fx*y+rx*x,dz=fz*y+rz*x,l=Math.hypot(dx,dz)||1;state.slideVX=dx/l*12;state.slideVZ=dz/l*12;state.slideTime=.72;state.sliding=true;player.scale.y=.62;toast("SLIDE");}
- function updateCamera(dt){const low=state.sliding?0.82:0,eye=new THREE.Vector3(player.position.x,player.position.y+1.62-low,player.position.z),forward=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));if(state.view==="FPS"){camera.position.copy(eye);camera.rotation.set(state.pitch,state.yaw,0);}else{const desired=eye.clone().addScaledVector(forward,-5.2).add(new THREE.Vector3(0,1.15,0));camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(eye.clone().addScaledVector(forward,4));}}
+ function updateCamera(dt) {
+  const low = state.sliding ? 0.82 : 0;
+  const eye = new THREE.Vector3(
+    player.position.x,
+    player.position.y + 1.62 - low,
+    player.position.z
+  );
+  const forward = new THREE.Vector3(
+    Math.sin(state.yaw), 0, -Math.cos(state.yaw)
+  );
+
+  if (state.view === "FPS") {
+    camera.fov = 76;
+    camera.position.copy(eye);
+    camera.rotation.set(state.pitch, state.yaw, 0);
+  } else {
+    camera.fov = 68;
+
+    const desired = eye.clone()
+      .addScaledVector(forward, -3.85)
+      .add(new THREE.Vector3(0, 0.82, 0));
+
+    camera.position.lerp(desired, 1 - Math.pow(0.001, dt));
+
+    const focus = eye.clone()
+      .addScaledVector(forward, 2.1)
+      .add(new THREE.Vector3(0, -0.18, 0));
+
+    camera.lookAt(focus);
+  }
+
+  camera.updateProjectionMatrix();
+ }
  function spawnProjectile(d){const start=d.group.position.clone(),target=new THREE.Vector3(player.position.x,player.position.y+1,player.position.z),direction=target.sub(start).normalize(),mesh=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),projectileMat);mesh.position.copy(start);scene.add(mesh);projectiles.push({mesh,velocity:direction.multiplyScalar(8.5),life:4});}
  function takeDamage(amount){if(state.failed)return;let rem=amount;if(state.shield>0){const a=Math.min(state.shield,rem);state.shield-=a;rem-=a;}if(rem>0)state.integrity=Math.max(0,state.integrity-rem);state.regenWait=3;state.damageFlash=.22;$("damage-flash").classList.add("active");updateHud();toast("SIMULATION HIT // SHIELD IMPACT");if(state.integrity<=0){state.failed=true;state.paused=true;$("failure-screen").classList.remove("hidden");}}
  function fixedUpdate(dt){if(!state.started||state.paused||state.failed)return;simTime+=dt;updatePlayer(dt);
