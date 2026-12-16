@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createVanguardModel } from "./operators/vanguard.js";
 import "./style.css";
 
 const $ = id => document.getElementById(id);
