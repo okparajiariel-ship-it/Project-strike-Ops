@@ -82,7 +82,7 @@ export function createVanguardModel(THREE) {
 
   // Separate upper arms, elbows, forearms, bracers and gloves.
   for (const side of [-1, 1]) {
-    const shoulder = [side * 0.43, 1.43, 0.015], elbow = [side * 0.53, 1.11, -0.015], wrist = [side * 0.57, 0.82, -0.065];
+    const shoulder = [side * 0.53, 1.43, 0.017], elbow = [side * 0.53, 1.11, -0.015], wrist = [side * 0.57, 0.82, -0.065];
     addSegment(root, shoulder, elbow, 0.105, fabric);
     addSegment(root, elbow, wrist, 0.09, fabric);
     addSphere(root, 0.12, 0.105, 0.12, ...elbow, armor);
