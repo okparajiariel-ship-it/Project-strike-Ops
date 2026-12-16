@@ -73,11 +73,10 @@ try{
  box(car,.65,.5,.08,-1.35,1.0,-1.04,mat(0x20282d));box(car,.65,.5,.08,1.35,1.0,-1.04,mat(0x20282d));
  for(const x of [-1.35,1.35])for(const z of [-.85,.85]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,12),darkMat);w.rotation.z=Math.PI/2;w.position.set(x,.48,z);car.add(w);}
  box(car,.55,.12,.55,.5,2.0,.2,mat(0x6b3d2d)); // bent damaged panel
- // Player
- const player=new THREE.Group();scene.add(player);const suitMat=mat(0x34536a),visorMat=mat(0x06131d,0x006b86,1.1);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.65,4,8),suitMat);torso.position.y=1;player.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.25,12,8),suitMat);head.position.y=1.75;player.add(head);
- const visor=new THREE.Mesh(new THREE.BoxGeometry(.34,.1,.08),visorMat);visor.position.set(0,1.77,-.2);player.add(visor);player.position.set(0,0,8);
+ // // Player — Vanguard operator model (modular Three.js geometry)
+ const player=new THREE.Group();scene.add(player);
+ player.add(createVanguardModel(THREE));
+ player.position.set(0,0,8);
  // Drone squad: 10 staggered patrols around arena and house approach
  const drones=[],projectiles=[],droneGeo=new THREE.IcosahedronGeometry(.58,1),ringGeo=new THREE.TorusGeometry(.78,.035,6,20);
  function makeDrone(x,z,phase,index){const group=new THREE.Group(),shell=new THREE.Mesh(droneGeo,mat(0x344b5a)),core=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),orangeMat),ring=new THREE.Mesh(ringGeo,cyanMat);ring.rotation.x=Math.PI/2;group.add(shell,core,ring);
