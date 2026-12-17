@@ -1,14 +1,14 @@
 // Project Strike — Vanguard operator
-// Modular procedural Three.js model. Facing direction: -Z. Pivot: feet.
+// Modular procedural Three.js model. Facing direction: -Z. Pivot: feet.\n// Vanguard visual revision v0.2.
 export function createVanguardModel(THREE) {
   const root = new THREE.Group();
   root.name = "Operator_Vanguard";
 
-  const fabric = new THREE.MeshStandardMaterial({ color: 0x20262a, roughness: 0.94, metalness: 0.04 });
-  const darkFabric = new THREE.MeshStandardMaterial({ color: 0x12181c, roughness: 0.98 });
-  const camo = new THREE.MeshStandardMaterial({ color: 0x242a2e, roughness: 0.96 });
-  const armor = new THREE.MeshStandardMaterial({ color: 0x303a40, roughness: 0.58, metalness: 0.42 });
-  const armorEdge = new THREE.MeshStandardMaterial({ color: 0x56636b, roughness: 0.48, metalness: 0.52 });
+  const fabric = new THREE.MeshStandardMaterial({ color: 0x20272b, roughness: 0.88, metalness: 0.06 });
+  const darkFabric = new THREE.MeshStandardMaterial({ color: 0x11171b, roughness: 0.96 });
+  const camo = new THREE.MeshStandardMaterial({ color: 0x293238, roughness: 0.92 });
+  const armor = new THREE.MeshStandardMaterial({ color: 0x303a40, roughness: 0.52, metalness: 0.34 });
+  const armorEdge = new THREE.MeshStandardMaterial({ color: 0x59666e, roughness: 0.43, metalness: 0.46 });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x090c0e, roughness: 1.0 });
   const visor = new THREE.MeshStandardMaterial({ color: 0xff8a18, emissive: 0xff5400, emissiveIntensity: 1.35, metalness: 0.28, roughness: 0.22 });
   const orange = new THREE.MeshStandardMaterial({ color: 0xff7b16, emissive: 0xb83b00, emissiveIntensity: 0.65, metalness: 0.25, roughness: 0.42 });
@@ -43,8 +43,8 @@ export function createVanguardModel(THREE) {
   };
 
   // Torso and neck seal.
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.335, 0.55, 6, 14), fabric);
-  torso.position.set(0, 1.16, 0); root.add(torso);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.315, 0.55, 7, 16), fabric);
+  torso.position.set(0, 1.16, 0); torso.scale.set(1.04, 1.0, 0.96); root.add(torso);
   const neckSeal = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.17, 0.19, 12), rubber);
   neckSeal.position.set(0, 1.67, 0); root.add(neckSeal);
 
@@ -54,6 +54,19 @@ export function createVanguardModel(THREE) {
   addBox(root, 0.48, 0.13, 0.075, 0, 0.99, -0.29, armor);
   addBox(root, 0.42, 0.045, 0.08, 0, 0.91, -0.30, armorEdge);
 
+  // Raised collar, pectoral overlays and segmented abdominal protection.
+  addBox(root, 0.42, 0.075, 0.105, 0, 1.625, -0.225, armorEdge);
+  addBox(root, 0.30, 0.045, 0.035, 0, 1.64, -0.285, armor);
+  for (const side of [-1, 1]) {
+    const pectoral = addPlate(
+      root,
+      [[-0.135, 0.075], [0.135, 0.075], [0.12, -0.055], [0.02, -0.09], [-0.12, -0.045]],
+      0.025, side * 0.145, 1.49, -0.365, armorEdge
+    );
+    pectoral.rotation.y = side * -0.08;
+    addBox(root, 0.19, 0.045, 0.035, side * 0.145, 1.285, -0.365, armor);
+  }
+  addBox(root, 0.34, 0.055, 0.045, 0, 0.865, -0.325, armorEdge);
   // Harness and four separate chest pouches.
   addSegment(root, [-0.25, 1.57, -0.20], [-0.12, 1.06, -0.31], 0.035, darkFabric);
   addSegment(root, [0.25, 1.57, -0.20], [0.12, 1.06, -0.31], 0.035, darkFabric);
@@ -69,9 +82,17 @@ export function createVanguardModel(THREE) {
 
   // Shoulder shells and the white geometric left-shoulder insignia.
   for (const side of [-1, 1]) {
-    addSphere(root, 0.205, 0.145, 0.235, side * 0.405, 1.49, 0, armor, 14);
-    addSphere(root, 0.17, 0.09, 0.19, side * 0.405, 1.52, -0.055, armorEdge, 12);
+    addSphere(root, 0.225, 0.16, 0.245, side * 0.425, 1.49, 0, armor, 18);
+    addSphere(root, 0.185, 0.105, 0.20, side * 0.425, 1.52, -0.065, armorEdge, 16);
     addBox(root, 0.12, 0.035, 0.12, side * 0.405, 1.37, -0.015, darkFabric);
+  }
+  // Layered shoulder shells: raised outer rims and inset armour panels.
+  for (const side of [-1, 1]) {
+    const rim = addBox(root, 0.255, 0.045, 0.205, side * 0.425, 1.585, -0.025, armorEdge);
+    rim.rotation.z = side * -0.10;
+    const inset = addBox(root, 0.19, 0.035, 0.145, side * 0.425, 1.605, -0.035, armor);
+    inset.rotation.z = side * -0.10;
+    addBox(root, 0.115, 0.045, 0.12, side * 0.425, 1.385, -0.055, darkFabric);
   }
   const badgeShape = new THREE.Shape();
   badgeShape.moveTo(-0.085, 0.045); badgeShape.lineTo(0.085, 0.045);
@@ -82,9 +103,9 @@ export function createVanguardModel(THREE) {
 
   // Separate upper arms, elbows, forearms, bracers and gloves.
   for (const side of [-1, 1]) {
-    const shoulder = [side * 0.53, 1.43, 0.017], elbow = [side * 0.53, 1.11, -0.015], wrist = [side * 0.57, 0.82, -0.065];
-    addSegment(root, shoulder, elbow, 0.105, fabric);
-    addSegment(root, elbow, wrist, 0.09, fabric);
+    const shoulder = [side * 0.43, 1.43, 0.015], elbow = [side * 0.53, 1.11, -0.015], wrist = [side * 0.57, 0.82, -0.065];
+    addSegment(root, shoulder, elbow, 0.115, fabric);
+    addSegment(root, elbow, wrist, 0.098, fabric);
     addSphere(root, 0.12, 0.105, 0.12, ...elbow, armor);
     const forearm = addBox(root, 0.205, 0.265, 0.155, side * 0.555, 0.98, -0.09, armor);
     forearm.rotation.z = side * -0.12;
@@ -92,6 +113,15 @@ export function createVanguardModel(THREE) {
     addBox(root, 0.15, 0.11, 0.17, side * 0.585, 0.77, -0.09, rubber);
     addBox(root, 0.14, 0.09, 0.13, side * 0.585, 0.705, -0.115, darkFabric);
     addBox(root, 0.035, 0.025, 0.025, side * 0.555, 0.99, -0.177, orange);
+  }
+
+  // Additional elbow caps and layered forearm shells.
+  for (const side of [-1, 1]) {
+    const elbowCap = addBox(root, 0.17, 0.12, 0.055, side * 0.53, 1.105, -0.105, armorEdge);
+    elbowCap.rotation.z = side * -0.12;
+    const forearmInset = addBox(root, 0.12, 0.12, 0.025, side * 0.555, 0.985, -0.177, armor);
+    forearmInset.rotation.z = side * -0.12;
+    addBox(root, 0.17, 0.035, 0.035, side * 0.585, 0.735, -0.16, armorEdge);
   }
 
   // Belt, buckle, utility pouches and rear backpack.
@@ -109,7 +139,7 @@ export function createVanguardModel(THREE) {
   // Legs, reinforced knees, shin guards, boots and thigh pouches.
   for (const side of [-1, 1]) {
     const hip = [side * 0.18, 0.69, 0.015], knee = [side * 0.205, 0.365, -0.005], ankle = [side * 0.215, 0.13, 0.005];
-    addSegment(root, hip, knee, 0.135, fabric); addSegment(root, knee, ankle, 0.105, fabric);
+    addSegment(root, hip, knee, 0.145, fabric); addSegment(root, knee, ankle, 0.112, fabric);
     addSphere(root, 0.145, 0.12, 0.13, ...knee, armor);
     addBox(root, 0.205, 0.235, 0.075, side * 0.205, 0.37, -0.105, armor);
     addBox(root, 0.17, 0.045, 0.025, side * 0.205, 0.37, -0.15, armorEdge);
@@ -123,8 +153,17 @@ export function createVanguardModel(THREE) {
     addBox(root, 0.018, 0.22, 0.09, side * 0.27, 0.56, -0.07, camo);
   }
 
+  // Layered thigh plates, boot ankle collars and reinforced toe caps.
+  for (const side of [-1, 1]) {
+    const thighPlate = addBox(root, 0.205, 0.19, 0.055, side * 0.205, 0.565, -0.105, armor);
+    thighPlate.rotation.z = side * -0.035;
+    addBox(root, 0.16, 0.035, 0.025, side * 0.205, 0.625, -0.14, armorEdge);
+    addBox(root, 0.22, 0.065, 0.10, side * 0.215, 0.155, -0.095, armorEdge);
+    addBox(root, 0.22, 0.045, 0.11, side * 0.215, 0.105, -0.245, rubber);
+  }
+
   // Fully concealed helmet with side modules, amber visor and lower faceplate.
-  addSphere(root, 0.245, 0.255, 0.235, 0, 1.89, 0.005, armor, 18);
+  addSphere(root, 0.255, 0.265, 0.245, 0, 1.89, 0.005, armor, 22);
   addSphere(root, 0.225, 0.13, 0.205, 0, 2.055, 0.025, armorEdge, 16);
   addBox(root, 0.37, 0.085, 0.11, 0, 2.105, -0.045, armor);
   addBox(root, 0.49, 0.145, 0.10, 0, 1.925, -0.205, rubber);
