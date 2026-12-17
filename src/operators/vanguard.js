@@ -4,6 +4,8 @@
 export function createVanguardModel(THREE) {
   const root = new THREE.Group();
   root.name = "Operator_Vanguard";
+  // Standardize Vanguard to a 1.9 m game-world height while keeping the feet pivot.
+  root.scale.setScalar(0.88);
 
   const material = (color, roughness = 0.8, metalness = 0.08, emissive = 0x000000, intensity = 0) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness, emissive, emissiveIntensity: intensity });
