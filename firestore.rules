@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /players/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'countryCode', 'factionCode', 'operatorId',
+          'createdAt', 'updatedAt', 'profileVersion'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 3
+        && request.resource.data.displayName.size() <= 20
+        && request.resource.data.countryCode is string
+        && request.resource.data.countryCode.size() == 2
+        && request.resource.data.factionCode == request.resource.data.countryCode
+        && request.resource.data.operatorId is string;
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'countryCode', 'factionCode', 'operatorId',
+          'updatedAt', 'profileVersion'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 3
+        && request.resource.data.displayName.size() <= 20
+        && request.resource.data.countryCode is string
+        && request.resource.data.countryCode.size() == 2
+        && request.resource.data.factionCode == request.resource.data.countryCode
+        && request.resource.data.operatorId is string;
+      allow delete: if false;
+    }
+
+    // These collections are intentionally server-owned in the first release.
+    match /squads/{squadId} {
+      allow read, write: if false;
+    }
+    match /squadInvites/{inviteId} {
+      allow read, write: if false;
+    }
+    match /matches/{matchId} {
+      allow read, write: if false;
+    }
+    match /campaigns/{campaignId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /campaignScores/{scoreId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}
