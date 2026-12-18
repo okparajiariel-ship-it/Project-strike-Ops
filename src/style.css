@@ -59,6 +59,20 @@
     max-width: 68vw;
     gap: 4px;
   }
+  /* Stage 1 enlistment interface */
+.enlistment-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,rgba(14,48,65,.96),rgba(3,8,14,.985) 72%);color:#e8f5ff}
+.enlistment-panel{width:min(100%,440px);padding:clamp(20px,5vw,32px);border:1px solid #28677c;background:rgba(5,15,24,.97);box-shadow:0 18px 70px rgba(0,0,0,.45)}
+.enlistment-kicker{color:#70cde0;font:800 9px/1.5 ui-monospace,monospace;letter-spacing:.16em}.enlistment-title{margin-top:12px;font:950 clamp(25px,7vw,38px)/1.1 system-ui;letter-spacing:.12em}.enlistment-copy{margin:10px 0 18px;color:#a8c7d6;font-size:13px;line-height:1.5}
+.enlistment-form{display:grid;gap:13px}.enlistment-form[hidden],.profile-ready[hidden],#auth-signout[hidden],#auth-toggle[hidden]{display:none!important}
+.enlistment-form label{display:grid;gap:6px;color:#b9d4df;font:800 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.enlistment-form input,.enlistment-form select{width:100%;min-height:48px;border:1px solid #345b6d;border-radius:2px;padding:0 12px;background:#0b1b28;color:#f0f8ff;font:500 14px system-ui;letter-spacing:normal;text-transform:none;outline:none}
+.enlistment-form input:focus,.enlistment-form select:focus{border-color:#55eaff;box-shadow:0 0 0 2px rgba(85,234,255,.12)}
+.enlistment-form button,.profile-ready button{min-height:50px;border-color:#55eaff;background:#0b5269;font-size:11px}
+.enlistment-link{display:block;margin:12px auto 0;min-height:42px;border:0;background:transparent;color:#83dff0;font-size:10px}
+.enlistment-message{min-height:20px;margin:0 0 10px;color:#8de7f4;font:800 10px/1.5 ui-monospace,monospace;letter-spacing:.06em}.enlistment-message.error{color:#ff9c91}
+.profile-ready{display:grid;gap:12px}.profile-ready-label{color:#7ee9c0;font:800 10px ui-monospace,monospace;letter-spacing:.12em}.profile-callsign{font:900 26px/1.2 system-ui;overflow-wrap:anywhere}.profile-faction{color:#8ddded;font:800 12px ui-monospace,monospace;letter-spacing:.08em}
+.enlistment-footnote{margin-top:20px;color:#718b9a;font-size:10px;line-height:1.5}
+@media(max-height:560px){.enlistment-screen{place-items:start center}.enlistment-panel{margin:8px 0}}
   .actions button {
     min-width: 0;
     padding: 0 2px;
