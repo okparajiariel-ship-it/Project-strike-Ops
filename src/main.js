@@ -107,47 +107,6 @@ try{
   }
   return false;
  }
- PROJECT STRIKE — VANGUARD SCALE PASS v0.4
-
-1) Replace src/operators/vanguard.js with the included file. It uniformly scales the existing 2.15 m procedural Vanguard to approximately 1.9 m, retaining the feet-level pivot.
-
-2) In src/main.js, inside updateCamera(dt), change the eye height and third-person framing as follows:
-
-const low = state.sliding ? 0.78 : 0;
-const eye = new THREE.Vector3(
-  player.position.x,
-  player.position.y + 1.58 - low,
-  player.position.z
-);
-
-In the third-person branch, change:
-  camera.fov = 68;
-to:
-  camera.fov = 64;
-
-Change the desired camera offset from:
-  .addScaledVector(forward, -3.85)
-  .add(new THREE.Vector3(0, 0.82, 0));
-to:
-  .addScaledVector(forward, -3.15)
-  .add(new THREE.Vector3(0, 0.68, 0));
-
-Change the focus offset from:
-  .addScaledVector(forward, 2.1)
-  .add(new THREE.Vector3(0, -0.18, 0));
-to:
-  .addScaledVector(forward, 1.85)
-  .add(new THREE.Vector3(0, -0.10, 0));
-
-3) Optional but recommended: change projectile/player target and hit-check height from player.position.y + 1 to player.position.y + 0.95 in both spawnProjectile() and fixedUpdate(). This aligns the hit point with the new 1.9 m character.
-
-4) The included src/style.css is an ADD-ON. Append it to the bottom of the existing stylesheet; do not replace the full file. It fixes portrait HUD number wrapping.
-
-NOTES
-- Existing player movement, jump, sprint, slide, FPS/TPS switching, drone tagging, pause, restart, and shield/integrity logic are retained.
-- This is still a procedural model, not a skinned GLB. The uploaded Three.js archive confirms the project can later load a GLB with GLTFLoader and animate it with AnimationMixer.
-- No paid 3D generation was run: the connected Vibedgames generation balance is $0.00, and a Meshy 7.1 text-to-3D generation is priced at $0.80.
- }
  function jump(){if(state.started&&!state.paused&&!state.failed&&state.grounded){state.sliding=false;player.scale.y=1;state.jumpVelocity=6.2;state.grounded=false;}}
  function slide(){if(!state.started||state.paused||state.failed||state.sliding||!state.grounded)return;const k=state.keys;const sprinting=state.sprintToggle||k.has("ShiftLeft")||k.has("ShiftRight")||Math.hypot(state.moveX,state.moveY)>.94;if(!sprinting){toast("SPRINT TO SLIDE");return;}const fx=Math.sin(state.yaw),fz=-Math.cos(state.yaw),rx=Math.cos(state.yaw),rz=Math.sin(state.yaw);let x=state.moveX,y=state.moveY;if(Math.hypot(x,y)<.1){x=0;y=1;}let dx=fx*y+rx*x,dz=fz*y+rz*x,l=Math.hypot(dx,dz)||1;state.slideVX=dx/l*12;state.slideVZ=dz/l*12;state.slideTime=.72;state.sliding=true;player.scale.y=.62;toast("SLIDE");}
  function updateCamera(dt) {
