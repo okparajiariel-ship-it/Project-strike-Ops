@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { createVanguardModel } from "./operators/vanguard.js";
-import "./style.css";
+import "./style.css";import { initEnlistment } from "./enlistment.js";
 
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);initEnlistment();
 const boot=$("boot"),hud=$("hud"),errorScreen=$("error-screen");
 function showFatal(error){console.error("[Project Strike]",error);$("error-message").textContent=`${error?.name||"Error"}: ${error?.message||String(error)}\n${error?.stack||""}`;errorScreen.classList.remove("hidden");boot.classList.add("hidden");}
 window.addEventListener("error",e=>{if(e.error)showFatal(e.error)});
