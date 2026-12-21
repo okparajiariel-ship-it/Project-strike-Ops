@@ -1,11 +1,14 @@
 
-name: Deploy Project Strike Ops to Cloudflare Pages
+name: Deploy Project Strike Ops to Cloudflare Workers
 
 on:
   push:
     branches:
       - Rebuild
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -26,9 +29,9 @@ jobs:
       - name: Build application
         run: npm run build
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=project-strike-ops
+          command: deploy
